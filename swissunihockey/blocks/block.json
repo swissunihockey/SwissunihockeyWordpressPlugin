@@ -1,43 +1,42 @@
-
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "swissunihockey/web-components",
-  "version": "1.1.1",
-  "title": "Swissunihockey Web Components",
-  "category": "widgets",
-  "icon": "chart-bar",
-  "description": "Display swiss unihockey fixtures, standings and statistics.",
-  "keywords": [
-    "swissunihockey",
-    "swiss unihockey",
-    "swissunihockey web components",
-    "unihockey",
-    "floorball",
-    "web components",
-    "rangliste",
-    "spielplan",
-    "resultate",
-    "topscorer",
-    "statistiken",
-    "ranking",
-    "fixtures",
-    "standings"
-  ],
-  "textdomain": "swissunihockey",
-  "attributes": {
-    "component": {
-      "type": "string",
-      "default": "uniho-ranking"
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "swissunihockey/web-components",
+    "version": "1.1.2",
+    "title": "Swissunihockey Web Components",
+    "category": "widgets",
+    "icon": "chart-bar",
+    "description": "Display swiss unihockey fixtures, standings and statistics.",
+    "keywords": [
+        "swissunihockey",
+        "swiss unihockey",
+        "swissunihockey web components",
+        "unihockey",
+        "floorball",
+        "web components",
+        "rangliste",
+        "spielplan",
+        "resultate",
+        "topscorer",
+        "statistiken",
+        "ranking",
+        "fixtures",
+        "standings"
+    ],
+    "textdomain": "swissunihockey",
+    "attributes": {
+        "component": {
+            "type": "string",
+            "default": "uniho-ranking"
+        },
+        "values": {
+            "type": "object",
+            "default": {}
+        }
     },
-    "values": {
-      "type": "object",
-      "default": {}
-    }
-  },
-  "supports": {
-    "html": false,
-    "customClassName": false
-  },
-  "editorScript": "swissunihockey-editor"
+    "supports": {
+        "html": false,
+        "customClassName": false
+    },
+    "editorScript": "swissunihockey-editor"
 }
