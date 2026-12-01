@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: Swissunihockey Web Components
- * Plugin URI: https://www.swissunihockey.ch/
+ * Plugin URI: https://github.com/swissunihockey/SwissunihockeyWordpressPlugin
  * Description: Bindet Spielpläne, Ranglisten, Topscorer und weitere Web Components von swiss unihockey per Shortcode in WordPress ein.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -15,6 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 require_once plugin_dir_path( __FILE__ ) . 'admin-help.php';
+require_once plugin_dir_path( __FILE__ ) . 'block-registration.php';
 
 const SUH_OPTION = 'suh_settings';
 
@@ -25,6 +26,7 @@ function swissunihockey_get_settings() {
 		is_array( $s ) ? $s : array(),
 		array(
 			'season' => '',
+			'compatibility' => false,
 		)
 	);
 }
@@ -67,6 +69,7 @@ add_action( 'admin_init', function () {
 
 			return array(
 				'season' => $season,
+				'compatibility' => ! empty( $in['compatibility'] ),
 			);
 		},
 	) );
@@ -121,13 +124,19 @@ function swissunihockey_render_settings() {
 
 					</td>
 				</tr>
-			</table>
+			<tr>
+                    <th scope="row">Theme-Kompatibilität</th>
+                    <td><label><input type="checkbox" name="<?php echo esc_attr( SUH_OPTION ); ?>[compatibility]" value="1" <?php checked( ! empty( $s['compatibility'] ) ); ?>> Swissunihockey- und Shortcode-Block zusätzlich erlauben</label>
+                    <p class="description">Ergänzt bestehende PHP-Blocklisten. Hilft nicht bei jeder Theme-Einschränkung.</p></td>
+                </tr>
+            </table>
 
 			<?php submit_button(); ?>
 
 		</form>
 
-		<?php swissunihockey_render_help(); ?>
+		<?php swissunihockey_render_generator(); ?>
+        <?php swissunihockey_render_help(); ?>
 
 	</div>
 
@@ -138,7 +147,7 @@ function swissunihockey_render_settings() {
 
 function swissunihockey_enqueue_assets() {
 
-	$version = '1.0.0';
+	$version = '1.1.0';
 
 	wp_enqueue_style(
 		'swissunihockey-wc',
@@ -232,7 +241,7 @@ function swissunihockey_supported_components() {
 
 /* ---------- Shortcodes ---------- */
 
-add_shortcode( 'swissunihockey', function ( $atts ) {
+function swissunihockey_render_component( $atts ) {
 
 	$atts = is_array( $atts ) ? $atts : array();
 
@@ -298,4 +307,6 @@ add_shortcode( 'swissunihockey', function ( $atts ) {
 
 	return '<' . $component . $attrs . '></' . $component . '>';
 
-} );
+}
+
+add_shortcode( 'swissunihockey', 'swissunihockey_render_component' );

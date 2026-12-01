@@ -4,7 +4,7 @@ Tags: unihockey, floorball, sports, ranking, swissunihockey
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,37 @@ The required JavaScript and CSS files are included in the plugin. No manual file
 = Required IDs =
 
 Club IDs (club-id), team IDs (team-id), league IDs (league), game class IDs (game-class) and group names (group) can be found using the [official ID finder](https://www.swissunihockey.ch/de/administration/services/vereins-ids-finder-fuer-web-component/).
+
+= Using the Swissunihockey block =
+
+No shortcode knowledge is required when using the native Swissunihockey block.
+
+1. Open a page or post in the WordPress block editor.
+2. Click the plus (+) button to add a new block.
+3. Search for "Swissunihockey".
+4. Select the Swissunihockey Web Components block.
+5. Choose the desired web component.
+6. Enter your club ID, team ID or other required parameters.
+7. Save or publish the page.
+
+The selected web component will be displayed automatically on your website.
+
+= Shortcode Generator =
+
+Go to Settings > Swissunihockey to generate and copy shortcodes without writing them manually.
+
+= Theme Compatibility =
+
+Some WordPress themes restrict the available blocks in the editor.
+
+If the Swissunihockey block or the standard Shortcode block is missing:
+
+1. Go to Settings > Swissunihockey.
+2. Enable the theme compatibility option.
+3. Save your settings.
+4. Reload the WordPress editor.
+
+This option supports themes that restrict blocks through the standard WordPress PHP filter. It may not resolve all custom editor restrictions.
 
 = Using Shortcodes =
 
@@ -123,10 +154,14 @@ Attributes: team-id, season, league, game-class.
 2. Search for Swissunihockey Web Components.
 3. Install and activate the plugin.
 4. If required, open Settings > Swissunihockey and configure the default season.
-5. Open a page or post and add a Shortcode block containing the desired shortcode.
-6. Save the page and verify that the component is displayed correctly on the frontend.
+5. Open a page or post in the WordPress editor.
+6. Add the Swissunihockey block or use a standard Shortcode block.
+7. Configure the desired web component and enter the required IDs.
+8. Save or publish the page and verify that the component is displayed correctly.
 
-Before publication in the WordPress Plugin Directory, the plugin can also be installed manually as a ZIP file via Plugins > Add New > Upload Plugin.
+If the Swissunihockey block is not available, check the theme compatibility option under Settings > Swissunihockey.
+
+The plugin can also be installed manually using a ZIP file via Plugins > Add New > Upload Plugin.
 
 == Frequently Asked Questions ==
 
@@ -206,7 +241,20 @@ of bundling separate copies of these libraries.
 For standalone installations outside WordPress,
 run `npm run build`.
 
+== Screenshots ==
+
+1. Add components using shortcode blocks.
+2. League standings with team logos and statistics.
+3. League and club fixtures with team selection.
+
 == Changelog ==
+
+= 1.1.0 =
+* Added a native dynamic block for all eleven components.
+* Added a shortcode generator in plugin settings.
+* Added opt-in compatibility with PHP-based block allowlists.
+* Existing shortcodes and web component assets remain unchanged.
+
 
 = 1.0.0 =
 * Initial release for the WordPress Plugin Directory.
