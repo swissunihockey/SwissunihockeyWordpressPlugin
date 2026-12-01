@@ -1,0 +1,268 @@
+
+name: Deploy Swissunihockey Plugin to WordPress.org
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'swissunihockey/assets/swissunihockey-webcomponents.js'
+      - 'swissunihockey/assets/swissunihockey-webcomponents.css'
+
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish to WordPress.org'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wordpress-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      PLUGIN_DIR: swissunihockey
+      SVN_URL: https://plugins.svn.wordpress.org/swissunihockey-web-components
+
+    steps:
+      - name: Checkout WordPress Plugin
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Install required tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y subversion rsync php-cli zip
+
+      - name: Determine next plugin version
+        id: version
+        run: |
+          python3 <<'PY'
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          root = Path(os.environ["PLUGIN_DIR"])
+
+          php = (root / "swissunihockey.php").read_text(
+              encoding="utf-8"
+          )
+
+          match = re.search(
+              r"(?m)^\s*\*\s*Version:\s*(\d+\.\d+\.\d+)",
+              php
+          )
+
+          if not match:
+              raise SystemExit("Plugin version not found")
+
+          current = match.group(1)
+
+          tags = subprocess.check_output(
+              ["svn", "list", os.environ["SVN_URL"] + "/tags"],
+              text=True
+          )
+
+          versions = [tuple(map(int, current.split(".")))]
+
+          for tag in tags.splitlines():
+              tag = tag.rstrip("/")
+
+              if re.fullmatch(r"\d+\.\d+\.\d+", tag):
+                  versions.append(tuple(map(int, tag.split("."))))
+
+          major, minor, patch = max(versions)
+          new = f"{major}.{minor}.{patch + 1}"
+
+          print(f"Current version: {current}")
+          print(f"New version: {new}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"old={current}\n")
+              output.write(f"new={new}\n")
+          PY
+
+      - name: Update plugin version numbers
+        env:
+          NEW_VERSION: ${{ steps.version.outputs.new }}
+        run: |
+          python3 <<'PY'
+          import os
+          import re
+          import json
+          from pathlib import Path
+
+          root = Path(os.environ["PLUGIN_DIR"])
+          new = os.environ["NEW_VERSION"]
+
+          for name in [
+              "swissunihockey.php",
+              "block-registration.php"
+          ]:
+              file = root / name
+              content = file.read_text(encoding="utf-8")
+
+              content = re.sub(
+                  r"(?m)^(\s*\*\s*Version:\s*)\d+\.\d+\.\d+",
+                  lambda m: m.group(1) + new,
+                  content
+              )
+
+              content = re.sub(
+                  r"(['\"])\d+\.\d+\.\d+\1",
+                  lambda m: m.group(1) + new + m.group(1),
+                  content
+              )
+
+              file.write_text(content, encoding="utf-8")
+
+          block = root / "blocks/block.json"
+          data = json.loads(block.read_text(encoding="utf-8"))
+          data["version"] = new
+
+          block.write_text(
+              json.dumps(data, indent=4, ensure_ascii=False) + "\n",
+              encoding="utf-8"
+          )
+
+          readme = root / "readme.txt"
+          content = readme.read_text(encoding="utf-8")
+
+          content, count = re.subn(
+              r"(?m)^Stable tag:.*$",
+              f"Stable tag: {new}",
+              content
+          )
+
+          if count != 1:
+              raise SystemExit("Invalid Stable tag")
+
+          marker = "== Changelog =="
+
+          if marker not in content:
+              raise SystemExit("Changelog not found")
+
+          entry = (
+              f"{marker}\n\n"
+              f"= {new} =\n"
+              "* Updated Swissunihockey Web Components.\n"
+              "* Automated JavaScript and CSS update.\n"
+          )
+
+          content = content.replace(marker, entry, 1)
+          readme.write_text(content, encoding="utf-8")
+          PY
+
+      - name: Validate plugin files
+        run: |
+          find "$PLUGIN_DIR" -name '*.php' -print0 \
+            | xargs -0 -n 1 php -l
+
+          python3 -m json.tool \
+            "$PLUGIN_DIR/blocks/block.json" > /dev/null
+
+          test -s "$PLUGIN_DIR/assets/swissunihockey-webcomponents.js"
+          test -s "$PLUGIN_DIR/assets/swissunihockey-webcomponents.css"
+
+      - name: Create plugin ZIP
+        run: |
+          zip -r swissunihockey-plugin.zip "$PLUGIN_DIR" \
+            -x '*/.git/*' '*/.idea/*' '*/.DS_Store'
+
+      - name: Upload plugin ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: swissunihockey-${{ steps.version.outputs.new }}
+          path: swissunihockey-plugin.zip
+
+      - name: Publish to WordPress.org SVN
+        if: github.event_name == 'push' || inputs.publish == true
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          NEW_VERSION: ${{ steps.version.outputs.new }}
+        run: |
+          set -euo pipefail
+
+          test -n "$SVN_USERNAME"
+          test -n "$SVN_PASSWORD"
+
+          svn checkout --depth immediates "$SVN_URL" wp-svn
+
+          svn update --set-depth infinity wp-svn/trunk
+          svn update --set-depth immediates wp-svn/tags
+
+          if svn info "$SVN_URL/tags/$NEW_VERSION" \
+              >/dev/null 2>&1; then
+            echo "Version already exists in SVN."
+            exit 1
+          fi
+
+          rsync -av --delete \
+            --exclude='.svn' \
+            --exclude='.git' \
+            --exclude='.idea' \
+            --exclude='.DS_Store' \
+            "$PLUGIN_DIR/" wp-svn/trunk/
+
+          cd wp-svn
+
+          svn add --force trunk
+
+          svn status --xml trunk | python3 -c '
+          import sys
+          import subprocess
+          import xml.etree.ElementTree as ET
+
+          root = ET.parse(sys.stdin).getroot()
+
+          for entry in root.findall(".//entry"):
+              status = entry.find("wc-status")
+
+              if status is not None and status.get("item") == "missing":
+                  subprocess.run(
+                      ["svn", "delete", "--force", entry.get("path")],
+                      check=True
+                  )
+          '
+
+          svn copy trunk "tags/$NEW_VERSION"
+
+          svn status
+
+          svn commit trunk "tags/$NEW_VERSION" \
+            --username "$SVN_USERNAME" \
+            --password "$SVN_PASSWORD" \
+            --non-interactive \
+            --no-auth-cache \
+            -m "Release $NEW_VERSION - Automated Web Components update"
+
+      - name: Commit new version to GitHub
+        if: github.event_name == 'push' || inputs.publish == true
+        env:
+          NEW_VERSION: ${{ steps.version.outputs.new }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add "$PLUGIN_DIR/swissunihockey.php"
+          git add "$PLUGIN_DIR/block-registration.php"
+          git add "$PLUGIN_DIR/blocks/block.json"
+          git add "$PLUGIN_DIR/readme.txt"
+
+          git commit -m "Release $NEW_VERSION - Automated Web Components update"
+
+          git tag "$NEW_VERSION"
+
+          git push --atomic origin master "refs/tags/$NEW_VERSION"

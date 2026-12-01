@@ -75,15 +75,13 @@ add_action( 'enqueue_block_editor_assets', function () {
         plugins_url( 'blocks/compatibility.js', __FILE__ ),
         array(
             'wp-data',
-            'wp-dom-ready',
             'wp-block-editor',
-            'swissunihockey-editor',
         ),
-        '1.1.1',
+        '1.1.2',
         true
     );
 
-} );
+}, PHP_INT_MAX );
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
     if ( 'settings_page_swissunihockey' !== $hook ) { return; }
