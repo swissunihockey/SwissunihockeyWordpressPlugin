@@ -3,7 +3,7 @@
  * Plugin Name: Swissunihockey Web Components
  * Plugin URI: https://github.com/swissunihockey/SwissunihockeyWordpressPlugin
  * Description: Bindet Spielpläne, Ranglisten, Topscorer und weitere Web Components von swiss unihockey per Shortcode in WordPress ein.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -127,7 +127,7 @@ function swissunihockey_render_settings() {
 			<tr>
                     <th scope="row">Theme-Kompatibilität</th>
                     <td><label><input type="checkbox" name="<?php echo esc_attr( SUH_OPTION ); ?>[compatibility]" value="1" <?php checked( ! empty( $s['compatibility'] ) ); ?>> Swissunihockey- und Shortcode-Block zusätzlich erlauben</label>
-                    <p class="description">Ergänzt bestehende PHP-Blocklisten. Hilft nicht bei jeder Theme-Einschränkung.</p></td>
+                    <p class="description">Ergänzt bestehende PHP- und JavaScript-Blocklisten, damit der Swissunihockey- und Shortcode-Block auch bei vielen individuell eingeschränkten Themes verfügbar sind. Bestehende Blöcke bleiben erhalten.</p></td>
                 </tr>
             </table>
 
@@ -147,7 +147,7 @@ function swissunihockey_render_settings() {
 
 function swissunihockey_enqueue_assets() {
 
-	$version = '1.1.0';
+	$version = '1.1.1';
 
 	wp_enqueue_style(
 		'swissunihockey-wc',

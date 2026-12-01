@@ -107,7 +107,11 @@ function swissunihockey_render_help() {
 	</p>
 
 	<h3>2. Web Component auf einer Seite hinzufügen</h3>
-    <p>Im Blockeditor nach «Swissunihockey» suchen, den Block hinzufügen und die Komponente sowie ihre IDs auswählen. Alternativ den unten beschriebenen Shortcode verwenden. Falls beide Blöcke fehlen, kann die Theme-Kompatibilität oben aktiviert werden. Bei individuell eingeschränkten Editoren ist dies nicht immer ausreichend.</p>
+    <p>Im Blockeditor nach «Swissunihockey» suchen, den Block hinzufügen und die Komponente sowie ihre IDs auswählen. Alternativ den unten beschriebenen Shortcode verwenden.</p>
+
+    <p><strong>Swissunihockey-Block nicht sichtbar?</strong></p>
+
+    <p>Einige WordPress-Themes schränken die verfügbaren Blöcke ein. Aktiviere in diesem Fall oben die Theme-Kompatibilität, speichere die Einstellungen und lade den Blockeditor neu. Das Plugin unterstützt sowohl PHP- als auch JavaScript-basierte Blocklisten. Bestehende Blöcke bleiben erhalten. Bei speziellen Theme-Einschränkungen kann eine zusätzliche Anpassung erforderlich sein.</p>
 
 	<ol>
 		<li>Öffnen Sie im WordPress-Backend den Menüpunkt Seiten.</li>

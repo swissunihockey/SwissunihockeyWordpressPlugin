@@ -4,7 +4,7 @@ Tags: unihockey, floorball, sports, ranking, swissunihockey
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,10 @@ Display official swiss unihockey game schedules, rankings, Mobiliar top scorers 
 Swissunihockey Web Components allows floorball clubs to integrate game schedules, results, rankings and other information into their WordPress websites. Data is retrieved from external services provided by swiss unihockey when a page is loaded.
 
 The required JavaScript and CSS files are included in the plugin. No manual file uploads or manual integration of script tags are required.
+
+Swissunihockey Web Components is the official swiss unihockey
+WordPress plugin for displaying floorball fixtures, results,
+rankings, team statistics and Mobiliar Topscorer on club websites.
 
 = Features =
 
@@ -51,7 +55,7 @@ Go to Settings > Swissunihockey to generate and copy shortcodes without writing 
 
 = Theme Compatibility =
 
-Some WordPress themes restrict the available blocks in the editor.
+Some WordPress themes restrict the available blocks in the editor, including custom themes using Advanced Custom Fields (ACF).
 
 If the Swissunihockey block or the standard Shortcode block is missing:
 
@@ -59,8 +63,13 @@ If the Swissunihockey block or the standard Shortcode block is missing:
 2. Enable the theme compatibility option.
 3. Save your settings.
 4. Reload the WordPress editor.
+5. Search for "Swissunihockey" or "Shortcode" in the block inserter.
 
-This option supports themes that restrict blocks through the standard WordPress PHP filter. It may not resolve all custom editor restrictions.
+The compatibility option supports modern and legacy PHP-based block allowlists as well as client-side block allowlists in the WordPress block editor.
+
+Existing allowed blocks are preserved. No manual changes to theme files are required for supported restrictions.
+
+This option may not resolve all custom editor restrictions.
 
 = Using Shortcodes =
 
@@ -248,6 +257,16 @@ run `npm run build`.
 3. League and club fixtures with team selection.
 
 == Changelog ==
+
+= 1.1.1 =
+* Improved compatibility with custom WordPress themes and ACF-based editors.
+* Added client-side support for restricted block allowlists.
+* Added support for the legacy WordPress allowed_block_types filter.
+* Preserved existing allowed blocks when compatibility mode is enabled.
+* Updated the theme compatibility documentation.
+* Existing shortcodes, blocks and plugin settings remain unchanged.
+* Improved block discoverability with additional search keywords.
+* Added German and English search terms for web components.
 
 = 1.1.0 =
 * Added a native dynamic block for all eleven components.
