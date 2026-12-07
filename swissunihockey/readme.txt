@@ -12,6 +12,12 @@ Display official swiss unihockey game schedules, rankings, Mobiliar top scorers 
 
 == Description ==
 
+= Important: Before using this plugin =
+
+Before using Swissunihockey Web Components, please read the [official information and terms of use for webmasters](https://www.swissunihockey.ch/de/administration/services/webmaster/).
+
+You must complete the [registration form](https://forms.cloud.microsoft/pages/responsepage.aspx?id=PBh61LoSHEGkPkANWiNsxgNEFeE87xxCgovVRKO9Gb5UQ0dHRlZBOVA5NVc0Q1I5TlRXNDNZMVFTUy4u&route=shorturl) before using the plugin on your website.
+
 Swissunihockey Web Components allows floorball clubs to integrate game schedules, results, rankings and other information into their WordPress websites. Data is retrieved from external services provided by swiss unihockey when a page is loaded.
 
 The required JavaScript and CSS files are included in the plugin. No manual file uploads or manual integration of script tags are required.
@@ -257,16 +263,6 @@ run `npm run build`.
 3. League and club fixtures with team selection.
 
 == Changelog ==
-
-= 1.1.5 =
-* Updated Swissunihockey Web Components.
-* Automated JavaScript and CSS update.
-
-
-= 1.1.4 =
-* Updated Swissunihockey Web Components.
-* Automated JavaScript and CSS update.
-
 
 = 1.1.3 =
 * Updated Swissunihockey Web Components.

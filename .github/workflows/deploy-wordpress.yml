@@ -8,6 +8,7 @@ on:
     paths:
       - 'swissunihockey/assets/swissunihockey-webcomponents.js'
       - 'swissunihockey/assets/swissunihockey-webcomponents.css'
+      - 'swissunihockey/readme.txt'
 
   workflow_dispatch:
     inputs:
