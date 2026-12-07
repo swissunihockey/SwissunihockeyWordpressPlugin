@@ -6,7 +6,7 @@ function swissunihockey_block_config() {
 }
 
 add_action( 'init', function () {
-    wp_register_script( 'swissunihockey-editor', plugins_url( 'blocks/editor.js', __FILE__ ), array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-i18n' ), '1.1.5', true );
+    wp_register_script( 'swissunihockey-editor', plugins_url( 'blocks/editor.js', __FILE__ ), array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-i18n' ), '1.1.6', true );
     wp_set_script_translations( 'swissunihockey-editor', 'swissunihockey' );
     register_block_type( __DIR__ . '/blocks', array( 'render_callback' => 'swissunihockey_render_block' ) );
 } );
@@ -77,7 +77,7 @@ add_action( 'enqueue_block_editor_assets', function () {
             'wp-data',
             'wp-block-editor',
         ),
-        '1.1.5',
+        '1.1.6',
         true
     );
 
@@ -85,7 +85,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
     if ( 'settings_page_swissunihockey' !== $hook ) { return; }
-    wp_enqueue_script( 'swissunihockey-generator', plugins_url( 'blocks/generator.js', __FILE__ ), array(), '1.1.5', true );
+    wp_enqueue_script( 'swissunihockey-generator', plugins_url( 'blocks/generator.js', __FILE__ ), array(), '1.1.6', true );
 } );
 
 function swissunihockey_render_generator() {

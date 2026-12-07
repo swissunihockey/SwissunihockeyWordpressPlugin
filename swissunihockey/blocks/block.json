@@ -2,7 +2,7 @@
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
     "name": "swissunihockey/web-components",
-    "version": "1.1.5",
+    "version": "1.1.6",
     "title": "Swissunihockey Web Components",
     "category": "widgets",
     "icon": "chart-bar",
